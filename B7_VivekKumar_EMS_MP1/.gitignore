@@ -1,0 +1,39 @@
+# Visual Studio
+.vs/
+.vscode/
+
+# Build folders
+bin/
+obj/
+
+# User files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Logs
+*.log
+
+# ASP.NET Core
+appsettings.Development.json
+
+# Ignore launchSettings (All Projects)
+**/Properties/launchSettings.json
+
+# Package folders
+node_modules/
+**/wwwroot/lib/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# NuGet
+*.nupkg
+packages/
+
+npm-debug.log*
+.env
+dist/
+build/

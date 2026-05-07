@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Management System</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+</head>
+<body>
+
+  <!-- ================= SIGNUP PAGE ================= -->
+
+  <div id="signupPage" class="page">
+    <div class="card p-4 shadow form-card">
+      <h2 class="signup-title">Employee Management System</h2>
+      <div class="signup-icon">
+        <i class="bi bi-person-plus-fill"></i>
+      </div>
+      <h3 class="signup-heading">Create Account</h3>
+      <p class="signup-subtext">Register a new admin account</p>
+      <form id="signupForm">
+        <div class="mb-3">
+          <label>Username</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person"></i></span>
+            <input type="text" class="form-control" id="signupUsername">
+          </div>
+          <small class="error" id="signupUsernameError"></small>
+        </div>
+        <div class="mb-3">
+          <label>Password</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+            <input type="password" class="form-control" id="signupPassword">
+          </div>
+          <small class="error" id="signupPasswordError"></small>
+        </div>
+        <div class="mb-3">
+          <label>Confirm Password</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+            <input type="password" class="form-control" id="signupConfirm">
+          </div>
+          <small class="error" id="signupConfirmError"></small>
+        </div>
+        <button class="btn btn-primary w-100">
+          <i class="bi bi-person-plus"></i> Create Account
+        </button>
+      </form>
+      <p class="text-center mt-3">
+        Already have an account? <a href="#" id="showLogin">Login</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- ================= LOGIN PAGE ================= -->
+
+  <div id="loginPage" class="page" style="display:none">
+    <div class="card p-4 shadow form-card">
+      <h2 class="login-title">Employee Management System</h2>
+      <div class="login-icon">
+        <i class="bi bi-shield-lock-fill"></i>
+      </div>
+      <h3 class="login-heading">Welcome Back</h3>
+      <p class="login-subtext">Sign in to your admin account</p>
+      <form id="loginForm">
+        <div class="mb-3">
+          <label>Username</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person"></i></span>
+            <input type="text" class="form-control" id="loginUsername">
+          </div>
+          <small class="error" id="loginUsernameError"></small>
+        </div>
+        <div class="mb-3">
+          <label>Password</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+            <input type="password" class="form-control" id="loginPassword">
+          </div>
+          <small class="error" id="loginPasswordError"></small>
+        </div>
+        <button class="btn btn-primary w-100">
+          <i class="bi bi-box-arrow-in-right"></i> Login
+        </button>
+      </form>
+      <p class="text-center mt-3">
+        Don't have an account? <a href="#" id="showSignup">Sign Up</a>
+      </p>
+      <p class="text-center text-muted" style="font-size:13px;">
+        Demo: admin / admin123
+      </p>
+    </div>
+  </div>
+
+  <!-- ================= DASHBOARD PAGE ================= -->
+
+  <div id="dashboardPage" class="page" style="display:none">
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark ems-navbar fixed-top">
+      <div class="container-fluid">
+        <a class="navbar-brand fw-bold">
+          <i class="bi bi-people-fill"></i> EMS Dashboard
+        </a>
+        <ul class="navbar-nav ms-4">
+          <li class="nav-item">
+            <a class="nav-link active" id="navDashboard" href="#">
+              <i class="bi bi-speedometer2"></i> Dashboard
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" id="navEmployees" href="#">
+              <i class="bi bi-people"></i> Employees
+            </a>
+          </li>
+        </ul>
+        <div class="ms-auto d-flex align-items-center gap-2">
+          <button class="btn btn-primary btn-sm addEmployeeBtn">
+            <i class="bi bi-plus-circle"></i> Add Employee
+          </button>
+          <span class="admin-label">
+            <i class="bi bi-person-circle"></i> admin
+          </span>
+          <button id="logoutBtn" class="btn btn-outline-light btn-sm">
+            <i class="bi bi-box-arrow-right"></i> Logout
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- DASHBOARD CONTENT -->
+
+    <div id="dashboardContent" class="container dashboard-container">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h4 class="fw-bold">
+            <i class="bi bi-speedometer2"></i> Dashboard
+          </h4>
+          <p class="text-muted">
+            Welcome back! Here's your workforce overview.
+          </p>
+        </div>
+        <button class="btn btn-primary btn-sm addEmployeeBtn">
+          <i class="bi bi-plus-circle"></i> Add Employee
+        </button>
+      </div>
+      <div class="row g-3 mb-4" id="dashboardCards"></div>
+
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card shadow-sm">
+            <div class="card-header fw-bold">
+              <i class="bi bi-bar-chart"></i> Department Breakdown
+            </div>
+            <div class="card-body">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Department</th>
+                    <th>Count</th>
+                    <th>Distribution</th>
+                    <th>%</th>
+                  </tr>
+                </thead>
+                <tbody id="departmentTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card shadow-sm">
+            <div class="card-header d-flex justify-content-between">
+              <span class="fw-bold">
+                <i class="bi bi-clock-history"></i> Recent Employees
+              </span>
+              <small class="text-muted">Last 5 Added</small>
+            </div>
+            <div class="card-body">
+              <ul class="list-group" id="recentEmployeesList"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= EMPLOYEES PAGE ================= -->
+
+    <div id="employeePage" style="display:none">
+      <div class="container dashboard-container mt-4">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <div>
+            <h4 class="fw-bold">
+              <i class="bi bi-people"></i> Employees
+            </h4>
+            <p class="text-muted small">
+              Manage, search, filter and sort your workforce.
+            </p>
+          </div>
+          <button class="btn btn-primary btn-sm addEmployeeBtn">
+            <i class="bi bi-plus-circle"></i> Add Employee
+          </button>
+        </div>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+
+          <!-- LEFT SIDE -->
+          <div class="d-flex align-items-center gap-3">
+            <input type="text" class="form-control" id="searchInput" placeholder="Search by name or email"
+              style="width:260px">
+            <select id="departmentFilter" class="form-select" style="width:180px">
+              <option value="All">All Departments</option>
+              <option value="Engineering">Engineering</option>
+              <option value="Marketing">Marketing</option>
+              <option value="HR">HR</option>
+              <option value="Finance">Finance</option>
+              <option value="Operations">Operations</option>
+            </select>
+            <div class="status-filters">
+              <button class="status-btn">All</button>
+              <button class="status-btn">Active</button>
+              <button class="status-btn">Inactive</button>
+            </div>
+          </div>
+
+          <!-- RIGHT SIDE -->
+          <div class="text-muted">
+            Showing <span id="empCount"></span>
+          </div>
+        </div>
+
+        <div class="card shadow-sm">
+          <div class="card-body p-0">
+            <table class="table table-hover align-middle mb-0">
+              <thead class="table-light text-muted small">
+                <tr>
+                  <th>ID</th>
+                  <th>AVATAR</th>
+                  <th id="sortName" style="cursor:pointer">
+                    NAME ↕
+                  </th>
+                  <th class="email-col">EMAIL</th>
+                  <th>DEPARTMENT</th>
+                  <th>DESIGNATION</th>
+                  <th class="salary-col" id="sortSalary" style="cursor:pointer">
+                    SALARY ↕
+                  </th>
+                  <th id="sortJoinDate" style="cursor:pointer">
+                    JOIN DATE ↕
+                  </th>
+                  <th>STATUS</th>
+                  <th class="actions-col">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="employeeTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD EMPLOYEE MODAL -->
+
+  <div class="modal fade" id="addEmployeeModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header text-white">
+          <h5 class="modal-title">Add Employee</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <form id="addEmployeeForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">First Name<span class="required">*</span></label>
+                <input type="text" class="form-control" id="firstName" placeholder="e.g. Priya">
+                <small class="error" id="firstNameError"></small>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Last Name<span class="required">*</span></label>
+                <input type="text" class="form-control" id="lastName" placeholder="e.g. Prabhu">
+                <small class="error" id="lastNameError"></small>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Email Address<span class="required">*</span></label>
+                <input type="email" class="form-control" id="email" placeholder="name@hexacore.com">
+                <small class="error" id="emailError"></small>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Phone Number<span class="required">*</span></label>
+                <input type="text" class="form-control" id="phone" placeholder="10-digit number">
+                <small class="error" id="phoneError"></small>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Department<span class="required">*</span></label>
+                <select class="form-select" id="department">
+                  <option value="">— Select Department —</option>
+                  <option>Engineering</option>
+                  <option>HR</option>
+                  <option>Finance</option>
+                  <option>Marketing</option>
+                  <option>Operations</option>
+                </select>
+                <small class="error" id="departmentError"></small>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Designation<span class="required">*</span></label>
+                <input type="text" class="form-control" id="designation" placeholder="e.g. Software Engineer">
+                <small class="error" id="designationError"></small>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Annual Salary (₹)<span class="required">*</span></label>
+                <input type="number" class="form-control" id="salary" placeholder="e.g. 750000">
+                <small class="error" id="salaryError"></small>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Join Date<span class="required">*</span></label>
+                <input type="date" class="form-control" id="joinDate">
+                <small class="error" id="joinDateError"></small>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Status<span class="required">*</span></label>
+                <select class="form-select" id="status">
+                  <option value="">— Select Status —</option>
+                  <option>Active</option>
+                  <option>Inactive</option>
+                </select>
+                <small class="error" id="statusError"></small>
+              </div>
+
+            </div>
+          </form>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-primary" id="saveEmployeeBtn"> Save Employee
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW EMPLOYEE MODAL -->
+
+  <div class="modal fade" id="viewEmployeeModal" tabindex="-1">
+    <div class="modal-dialog modal-md">
+      <div class="modal-content">
+        <div class="modal-header text-white">
+          <h5 class="modal-title">
+            <i class="bi bi-person-lines-fill"></i> Employee Details
+          </h5>
+          <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body text-center">
+          <div class="mb-3">
+            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
+              style="width:70px;height:70px;margin:auto;font-weight:bold;font-size:22px" id="viewAvatar">
+            </div>
+            <h4 class="mt-2 mb-1" id="viewName"></h4>
+            <span class="badge bg-primary" id="viewDepartment"></span>
+          </div>
+
+          <div class="row text-start mt-4">
+            <div class="col-6">
+              <small class="text-muted">EMAIL</small>
+              <p id="viewEmail"></p>
+            </div>
+
+            <div class="col-6">
+              <small class="text-muted">PHONE</small>
+              <p id="viewPhone"></p>
+            </div>
+
+            <div class="col-6">
+              <small class="text-muted">DESIGNATION</small>
+              <p id="viewDesignation"></p>
+            </div>
+
+            <div class="col-6">
+              <small class="text-muted">ANNUAL SALARY</small>
+              <p class="text-primary fw-bold" id="viewSalary"></p>
+            </div>
+
+            <div class="col-6">
+              <small class="text-muted">JOIN DATE</small>
+              <p id="viewJoinDate"></p>
+            </div>
+
+            <div class="col-6">
+              <small class="text-muted">STATUS</small>
+              <p>
+                <span class="badge bg-success" id="viewStatus"></span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT EMPLOYEE MODAL -->
+
+  <div class="modal fade" id="editEmployeeModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header text-white">
+          <h5 class="modal-title">Edit Employee</h5>
+          <button class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <form id="editEmployeeForm">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label class="form-label">First Name<span class="required">*</span></label>
+                <input type="text" class="form-control" id="editFirstName">
+                <div class="error text-danger" id="editFirstNameError"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Last Name<span class="required">*</span></label>
+                <input type="text" class="form-control" id="editLastName">
+                <div class="error text-danger" id="editLastNameError"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Email Address<span class="required">*</span></label>
+                <input type="email" class="form-control" id="editEmail">
+                <div class="error text-danger" id="editEmailError"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Phone Number<span class="required">*</span></label>
+                <input type="text" class="form-control" id="editPhone">
+                <div class="error text-danger" id="editPhoneError"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Department<span class="required">*</span></label>
+                <select class="form-select" id="editDepartment">
+                  <option>Engineering</option>
+                  <option>HR</option>
+                  <option>Finance</option>
+                  <option>Marketing</option>
+                  <option>Operations</option>
+                </select>
+                <div class="error text-danger" id="editDepartmentError"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Designation<span class="required">*</span></label>
+                <input type="text" class="form-control" id="editDesignation">
+                <div class="error text-danger" id="editDesignationError"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Annual Salary (₹)<span class="required">*</span></label>
+                <input type="number" class="form-control" id="editSalary">
+                <div class="error text-danger" id="editSalaryError"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Join Date<span class="required">*</span></label>
+                <input type="date" class="form-control" id="editJoinDate">
+                <div class="error text-danger" id="editJoindateError"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label">Status<span class="required">*</span></label>
+                <select class="form-select" id="editStatus">
+                  <option>Active</option>
+                  <option>Inactive</option>
+                </select>
+                <div class="error text-danger" id="editStatusError"></div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="modal-footer">
+          <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button class="btn btn-primary" id="updateEmployeeBtn">Update Employee</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELETE EMPLOYEE MODAL -->
+  <div class="modal fade" id="deleteEmployeeModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+
+        <!-- Header -->
+        <div class="modal-header bg-danger text-white">
+          <h5 class="modal-title">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            Confirm Delete
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+
+        <!-- Body -->
+        <div class="modal-body text-center">
+
+          <div class="mb-3">
+            <i class="bi bi-person-x text-danger" style="font-size:60px;"></i>
+          </div>
+
+          <h5>Are you sure you want to delete</h5>
+          <h5 class="fw-bold text-dark" id="deleteEmployeeName">Employee Name</h5>
+          <p class="text-muted mt-2">
+            This action cannot be undone.
+          </p>
+        </div>
+
+        <!-- Footer -->
+        <div class="modal-footer justify-content-center">
+          <button class="btn btn-outline-secondary" data-bs-dismiss="modal">
+            Cancel
+          </button>
+
+          <button class="btn btn-danger" id="confirmDeleteBtn">
+            <i class="bi bi-trash me-1"></i>
+            Yes, Delete
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS FILES -->
+
+  <script src="js/data.js"></script>
+  <script src="js/storageService.js"></script>
+  <script src="js/authService.js"></script>
+  <script src="js/employeeService.js"></script>
+  <script src="js/validationService.js"></script>
+  <script src="js/dashboardService.js"></script>
+  <script src="js/uiService.js"></script>
+  <script src="js/app.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

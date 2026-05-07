@@ -1,0 +1,780 @@
+body {
+    margin: 0;
+    min-height: 100vh;
+    /* allow body to grow */
+    overflow-x: hidden;
+    /* hide horizontal scroll only */
+    overflow-y: auto;
+    /* enable vertical scrolling */
+    background: linear-gradient(135deg, #1075ce, #536ff0);
+}
+
+* {
+    font-family: Arial, Helvetica, sans-serif !important;
+}
+
+/* PAGES */
+
+.page {
+    width: 100%;
+    min-height: 100vh;
+}
+
+
+#signupPage,
+#loginPage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1075ce, #536ff0);
+}
+
+
+#dashboardPage {
+    background: rgb(255, 255, 255);
+    padding-top: 70px;
+}
+
+
+/* FORM CARD */
+
+.form-card {
+    width: 400px;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+
+/* SIGNUP LOGIN ICON */
+
+.signup-icon,
+.login-icon {
+
+    width: 55px;
+    height: 55px;
+    background: #0d6efd;
+    color: white;
+    font-size: 28px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px auto;
+
+}
+
+
+.signup-heading,
+.login-heading {
+
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+
+}
+
+
+.signup-title,
+.login-title {
+
+    text-align: center;
+    font-size: 20px;
+    font-weight: 600;
+
+}
+
+
+.signup-subtext,
+.login-subtext {
+
+    text-align: center;
+    font-size: 14px;
+    color: #6c757d;
+    margin-bottom: 20px;
+
+}
+
+/* NAVBAR */
+
+.ems-navbar {
+    background: #2c3e50;
+    padding: 10px 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Brand */
+
+.ems-navbar .navbar-brand {
+    font-size: 18px;
+    letter-spacing: 0.5px;
+}
+
+/* Menu */
+
+.ems-navbar .nav-link {
+    color: #cfd8dc !important;
+    font-weight: 500;
+    margin-right: 10px;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.ems-navbar .nav-link:hover {
+    color: #ffffff !important;
+}
+
+/* Active menu */
+
+.ems-navbar .nav-link.active {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff !important;
+}
+
+/* Admin label */
+
+.admin-label {
+    color: #e0e0e0;
+    font-size: 14px;
+    margin-left: 10px;
+}
+
+/* Buttons */
+
+.ems-navbar .btn-primary {
+    background: #2f6fed;
+    border: none;
+}
+
+.ems-navbar .btn-primary:hover {
+    background: #2459c7;
+}
+
+/* DASHBOARD CONTAINER */
+
+.dashboard-container {
+    margin-top: 20px;
+}
+
+
+
+/* KPI CARDS */
+
+.kpi-card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    border-top: 4px solid;
+    height: 90px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+/* Hover Effect */
+.kpi-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.kpi-card h3 {
+    margin: 0;
+    font-weight: 700;
+    font-size: 24px;
+
+}
+
+
+.kpi-card p {
+    margin: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #6c757d;
+    letter-spacing: 1px;
+
+}
+
+
+/* KPI ICON */
+
+.kpi-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 18px;
+
+}
+
+
+
+/* COLORS */
+
+.border-primary {
+    border-top-color: #2f6fed;
+}
+
+.border-success {
+    border-top-color: #1e9e61;
+}
+
+.border-danger {
+    border-top-color: #dc3545;
+}
+
+.border-warning {
+    border-top-color: #f5a623;
+}
+
+
+
+.bg-primary-light {
+    background: #e7f0ff;
+    color: #2f6fed;
+}
+
+.bg-success-light {
+    background: #e6f6ef;
+    color: #1e9e61;
+}
+
+.bg-danger-light {
+    background: #fde8ea;
+    color: #dc3545;
+}
+
+.bg-warning-light {
+    background: #fff4db;
+    color: #f5a623;
+}
+
+.table td,
+.table th {
+    padding: 16px 14px;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+/* department badges */
+
+.dept-badge {
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    color: white;
+}
+
+/* badge colors */
+
+.badge-engineering {
+    background: #2f6fed;
+}
+
+.badge-marketing {
+    background: #f5a623;
+}
+
+.badge-hr {
+    background: #20c997;
+}
+
+.badge-finance {
+    background: #198754;
+}
+
+.badge-operations {
+    background: #6c757d;
+}
+
+
+/* thin progress bar */
+
+.progress-thin {
+    height: 8px;
+    background: #e9ecef;
+    border-radius: 10px;
+}
+
+.progress-bar {
+    border-radius: 10px;
+}
+
+/* progress colors */
+
+.bar-engineering {
+    background: #2f6fed;
+}
+
+.bar-marketing {
+    background: #f5a623;
+}
+
+.bar-hr {
+    background: #20c997;
+}
+
+.bar-finance {
+    background: #198754;
+}
+
+.bar-operations {
+    background: #6c757d;
+}
+
+.avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #3b6fdc;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.avatar-circle {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #2f6fed;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* ACTION BUTTONS */
+
+.btn-action {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    margin-right: 6px;
+    background: white;
+    padding: 0;
+    font-size: 14px;
+}
+
+/* VIEW */
+
+.btn-action.view {
+    border: 1px solid #2f6fed;
+    color: #2f6fed;
+}
+
+/* EDIT */
+
+.btn-action.edit {
+    border: 1px solid #f5a623;
+    color: #f5a623;
+}
+
+/* DELETE */
+
+.btn-action.delete {
+    border: 1px solid #dc3545;
+    color: #dc3545;
+}
+
+.btn-action:hover {
+    background: #f7f8fa;
+}
+
+/* ACTION BUTTON BASE */
+
+.action-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 6px;
+    cursor: pointer;
+    border: 1px solid;
+    font-size: 15px;
+}
+
+/* VIEW */
+
+.view-btn {
+    color: #3b82f6;
+    border-color: #3b82f6;
+}
+
+/* EDIT */
+
+.edit-btn {
+    color: #f59e0b;
+    border-color: #f59e0b;
+}
+
+/* DELETE */
+
+.delete-btn {
+    color: #ef4444;
+    border-color: #ef4444;
+}
+
+/* HOVER EFFECT */
+
+.view-btn:hover {
+    background: #3b82f6;
+    color: white;
+}
+
+.edit-btn:hover {
+    background: #f59e0b;
+    color: white;
+}
+
+.delete-btn:hover {
+    background: #ef4444;
+    color: white;
+}
+
+.modal-header {
+    background-color: #2c3e50;
+}
+
+.status-filters {
+    display: flex;
+    gap: 10px;
+}
+
+.status-btn {
+    background: #fff;
+    border: 1px solid #cfd4da;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #333;
+    transition: 0.2s;
+}
+
+/* Hover */
+
+.status-btn:hover {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+}
+
+/* Active button */
+
+.status-btn.active {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+}
+
+#empCount {
+    font-weight: 500;
+}
+
+th {
+    cursor: pointer;
+    user-select: none;
+}
+
+.error {
+    color: red;
+    font-size: 13px;
+    margin-top: 4px;
+    display: block;
+}
+
+#employeePage table {
+    width: 100%;
+    table-layout: auto;
+}
+
+/* Header */
+#employeePage thead th {
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Cells */
+#employeePage tbody td {
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+/* Prevent layout breaking */
+#employeePage th,
+#employeePage td {
+    padding: 12px 10px;
+}
+
+/* Email should shrink if long */
+.email-col {
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Salary column */
+.salary-col {
+    white-space: nowrap;
+}
+
+/* Actions column */
+.actions-col {
+    white-space: nowrap;
+}
+
+/* Avatar center */
+#employeePage td:nth-child(2) {
+    text-align: center;
+}
+
+/* Status center */
+#employeePage td:nth-child(9) {
+    text-align: center;
+}
+
+/* Row hover effect */
+#employeePage tbody tr:hover {
+    background: #fafafa;
+}
+
+/* ===============================
+   DASHBOARD CARD ALIGNMENT
+================================ */
+
+#dashboardContent .row.g-4 {
+    align-items: stretch;
+}
+
+#dashboardContent .card {
+    height: 100%;
+}
+
+/* ===============================
+   DEPARTMENT BREAKDOWN TABLE
+================================ */
+
+#departmentTable td {
+    vertical-align: middle;
+}
+
+#departmentTable .badge {
+    font-size: 12px;
+}
+
+#departmentTable .progress {
+    height: 8px;
+    border-radius: 10px;
+    background: #e9ecef;
+}
+
+#departmentTable .progress-bar {
+    border-radius: 10px;
+}
+
+/* ===============================
+   RECENT EMPLOYEES LIST
+================================ */
+
+/* Remove box appearance */
+#recentEmployeesList {
+    border: none;
+}
+
+/* Employee rows */
+#recentEmployeesList .list-group-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+    border-left: none;
+    border-right: none;
+    border-radius: 0;
+}
+
+#recentEmployeesList .avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #3b6fdc;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+#recentEmployeesList .dept-badge {
+    margin-right: 5px;
+}
+
+/* Employee name */
+#recentEmployeesList strong {
+    font-size: 15px;
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* Employee role */
+#recentEmployeesList small {
+    font-size: 13px;
+    color: #6c757d;
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* Status badge alignment */
+#recentEmployeesList .badge {
+    margin-left: 8px;
+}
+
+/* =========================
+   DASHBOARD CARD HEIGHT
+========================= */
+
+#dashboardContent .row.g-4 {
+    align-items: stretch;
+}
+
+#dashboardContent .card {
+    height: 100%;
+}
+
+/* =========================
+   DEPARTMENT TABLE
+========================= */
+
+#departmentTable td {
+    vertical-align: middle;
+}
+
+#departmentTable .progress {
+    height: 8px;
+    border-radius: 10px;
+    background: #e9ecef;
+}
+
+#departmentTable .progress-bar {
+    border-radius: 10px;
+}
+
+.recent-employee {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px;
+}
+
+/* LEFT SIDE */
+
+.recent-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* NAME + ROLE */
+
+.recent-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.emp-name {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.emp-role {
+    font-size: 13px;
+    color: #6c757d;
+}
+
+/* RIGHT SIDE */
+
+.recent-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#searchInput {
+    width: 260px;
+}
+
+/* ===== RESPONSIVE PATCH (SAFE) ===== */
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+@media (max-width:768px) {
+
+    #employeePage .d-flex {
+        flex-wrap: wrap;
+    }
+
+    #searchInput,
+    #departmentFilter {
+        width: 100% !important;
+    }
+
+    .status-filters {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .ems-navbar .container-fluid {
+        flex-wrap: wrap;
+    }
+
+    .ems-navbar .ms-auto {
+        width: 100%;
+        margin-top: 10px;
+        justify-content: space-between;
+    }
+
+    .kpi-card {
+        height: auto;
+    }
+}
+
+@media (max-width:576px) {
+
+    .form-card {
+        width: 90%;
+    }
+
+    .table td,
+    .table th {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    .recent-employee {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+.required {
+    color: red;
+    font-weight: bold;
+}
